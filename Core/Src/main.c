@@ -97,8 +97,7 @@ int main(void)
   MX_TIM4_Init();
   
   /* USER CODE BEGIN 2 */
-  const char link_test[] = "LINK_OK\r\n";
-  HAL_UART_Transmit(&huart4, (uint8_t *)link_test, sizeof(link_test) - 1, 100);
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
