@@ -26,7 +26,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "control.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -114,7 +114,8 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-
+    duty_cycle_set_A_motor(30);
+    duty_cycle_set_B_motor(30);
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
