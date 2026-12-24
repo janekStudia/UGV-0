@@ -1,3 +1,8 @@
 build
+build-tests
+build-test
+
+private_tips.md
+
 mx.scratch
 !.settings

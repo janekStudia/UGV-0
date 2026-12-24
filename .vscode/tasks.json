@@ -1,0 +1,104 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "tests: clean build-tests",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "if (Test-Path 'build-tests') { Remove-Item -Recurse -Force 'build-tests' }"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "tests: configure (host)",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "-S",
+        "tests",
+        "-B",
+        "build-tests",
+        "-G",
+        "Ninja",
+        "-DCMAKE_C_COMPILER=C:/w64devkit-master/w64devkit/bin/gcc.exe"
+      ],
+      "dependsOn": [
+        "tests: clean build-tests"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "tests: build (host)",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "build-tests"
+      ],
+      "dependsOn": [
+        "tests: configure (host)"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "tests: rebuild & run",
+      "type": "shell",
+      "command": "ctest",
+      "args": [
+        "--test-dir",
+        "build-tests",
+        "--output-on-failure",
+        "-V"
+      ],
+      "dependsOn": [
+        "tests: build (host)"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "tests: build only (incremental)",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "build-tests"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "tests: run (incremental)",
+      "type": "shell",
+      "command": "ctest",
+      "args": [
+        "--test-dir",
+        "build-tests",
+        "--output-on-failure",
+        "-V"
+      ],
+      "dependsOn": [
+        "tests: build only (incremental)"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": false
+      },
+      "problemMatcher": []
+    }
+
+  ]
+}
