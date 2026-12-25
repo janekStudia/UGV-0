@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "tests: clean build-tests",
+      "label": "tests [win]: clean build-tests",
       "type": "shell",
       "command": "powershell",
       "args": [
@@ -13,7 +13,7 @@
       "problemMatcher": []
     },
     {
-      "label": "tests: configure (host)",
+      "label": "tests [win]: configure (host)",
       "type": "shell",
       "command": "cmake",
       "args": [
@@ -26,12 +26,12 @@
         "-DCMAKE_C_COMPILER=C:/w64devkit-master/w64devkit/bin/gcc.exe"
       ],
       "dependsOn": [
-        "tests: clean build-tests"
+        "tests [win]: clean build-tests"
       ],
       "problemMatcher": "$msCompile"
     },
     {
-      "label": "tests: build (host)",
+      "label": "tests [win]: build (host)",
       "type": "shell",
       "command": "cmake",
       "args": [
@@ -39,7 +39,7 @@
         "build-tests"
       ],
       "dependsOn": [
-        "tests: configure (host)"
+        "tests [win]: configure (host)"
       ],
       "group": {
         "kind": "build",
@@ -48,7 +48,7 @@
       "problemMatcher": "$msCompile"
     },
     {
-      "label": "tests: rebuild & run",
+      "label": "tests [win]: rebuild & run",
       "type": "shell",
       "command": "ctest",
       "args": [
@@ -58,7 +58,7 @@
         "-V"
       ],
       "dependsOn": [
-        "tests: build (host)"
+        "tests [win]: build (host)"
       ],
       "group": {
         "kind": "test",
@@ -67,7 +67,7 @@
       "problemMatcher": []
     },
     {
-      "label": "tests: build only (incremental)",
+      "label": "tests [win]: build only (incremental)",
       "type": "shell",
       "command": "cmake",
       "args": [
@@ -81,7 +81,7 @@
       "problemMatcher": "$msCompile"
     },
     {
-      "label": "tests: run (incremental)",
+      "label": "tests [win]: run (incremental)",
       "type": "shell",
       "command": "ctest",
       "args": [
@@ -91,7 +91,105 @@
         "-V"
       ],
       "dependsOn": [
-        "tests: build only (incremental)"
+        "tests [win]: build only (incremental)"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": false
+      },
+      "problemMatcher": []
+    },
+
+    {
+      "label": "tests [linux]: clean build-tests",
+      "type": "shell",
+      "command": "rm",
+      "args": [
+        "-rf",
+        "build-tests"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "tests [linux]: configure (host)",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "-S",
+        "tests",
+        "-B",
+        "build-tests",
+        "-G",
+        "Ninja",
+        "-DCMAKE_C_COMPILER=gcc"
+      ],
+      "dependsOn": [
+        "tests [linux]: clean build-tests"
+      ],
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "tests [linux]: build (host)",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "build-tests"
+      ],
+      "dependsOn": [
+        "tests [linux]: configure (host)"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "tests [linux]: rebuild & run",
+      "type": "shell",
+      "command": "ctest",
+      "args": [
+        "--test-dir",
+        "build-tests",
+        "--output-on-failure",
+        "-V"
+      ],
+      "dependsOn": [
+        "tests [linux]: build (host)"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "tests [linux]: build only (incremental)",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "build-tests"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "tests [linux]: run (incremental)",
+      "type": "shell",
+      "command": "ctest",
+      "args": [
+        "--test-dir",
+        "build-tests",
+        "--output-on-failure",
+        "-V"
+      ],
+      "dependsOn": [
+        "tests [linux]: build only (incremental)"
       ],
       "group": {
         "kind": "test",
@@ -99,6 +197,5 @@
       },
       "problemMatcher": []
     }
-
   ]
 }
