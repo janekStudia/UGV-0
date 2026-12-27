@@ -19,7 +19,7 @@
 * Algorithm is based on a lookup table that estimates soc at several voltages,
 * between points in the lookup table a piecewise linear interpolation algorithm is implemented
 * @param voltage_mV voltage divided
-* @returns returns state of charge between 0 and 100, -1 should never be returned
+* @returns state of charge in [0..100], -1 should never be returned
 */
 static int get_soc_from_voltage(int voltage_mV)
 {
@@ -59,4 +59,17 @@ static int get_soc_from_voltage(int voltage_mV)
     }
   }
   return -1;
+}
+
+/**
+* @brief gets value from adc input 
+* and scales it to true valeus
+* @returns battery pack voltage in mV 
+*/
+static int get_battery_voltage_mV(void){
+  // [ ] implement adc read and calibration
+}
+
+int get_soc(void){
+  return get_soc_from_voltage(get_battery_voltage_mV());
 }
