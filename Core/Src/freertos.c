@@ -140,7 +140,7 @@ void StartDefaultTask(void *argument)
 {
   /* USER CODE BEGIN StartDefaultTask */
   /* Infinite loop */
-  char test_msg[] = "tets_msg";
+  const unsigned char test_msg[] = "tets_msg";
 
   for(;;)
   {

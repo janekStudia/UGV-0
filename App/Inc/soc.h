@@ -10,6 +10,7 @@
 * @brief gets state of charge of the battery pack 
 * @returns state of charge value from [0..100]
 */
-int get_soc(void){
+int get_soc(void);
+
 
 #endif
