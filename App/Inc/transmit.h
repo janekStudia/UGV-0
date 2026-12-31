@@ -70,19 +70,12 @@ bool App_UartTx_Send(const uint8_t *data, uint16_t len, TickType_t timeout);
 void App_UartTx_Cplt_ISR(void);
 
 /**
-* @brief Initialises the transmitter (if not done yet) and starts the TX task.
-* @details Creates the queue and the semaphore if App_UartTx_Init() has not been
-*          called before, then spawns the "UartTx" FreeRTOS task which drains the
-*          queue and drives the DMA based transmission.
-* @param priority    Priority of the created task.
-* @param stack_words Task stack size in stack words (not bytes).
-* @retval pdPASS The task was created successfully.
-* @retval pdFAIL Queue/semaphore allocation failed or the task could not be
-*                created (e.g. insufficient heap).
-* @note Call before the scheduler is started, or from a task context.
-* @see App_UartTx_Init(), App_UartTx_Send()
+* @brief Transmitter task - drains the TX queue and sends frames over DMA.
+* @details Blocks on the TX queue, copies one frame into the static DMA buffer,
+*          starts HAL_UART_Transmit_DMA() and waits for App_UartTx_Cplt_ISR() to
+*          signal the end of the transfer before taking the next frame.
+* @param argument Unused FreeRTOS task argument.
 */
-BaseType_t App_UartTx_Start(UBaseType_t priority, uint16_t stack_words);
-
+void Start_Task_Uart_Tx(void *argument);
 
 #endif /* __TRANSMIT_H__ */

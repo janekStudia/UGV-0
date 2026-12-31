@@ -32,9 +32,6 @@ static SemaphoreHandle_t sem_dma_done = NULL;
 /** @brief Staging buffer for DMA; the DMA keeps using it until the frame is sent */
 static uint8_t           dma_buf[UART_TX_MAX_LEN];
 
-/** @brief Handle of the "UartTx" task (created by App_UartTx_Start()) */
-static TaskHandle_t      s_tx_task_handle = NULL;
-
 void App_UartTx_Init(void)
 {
     if (q_uart_tx == NULL) {
@@ -65,17 +62,10 @@ void App_UartTx_Cplt_ISR(void)
     portYIELD_FROM_ISR(hp_woken);
 }
 
-/**
-* @brief Transmitter task - drains the TX queue and sends frames over DMA.
-* @details Blocks on the TX queue, copies one frame into the static DMA buffer,
-*          starts HAL_UART_Transmit_DMA() and waits for App_UartTx_Cplt_ISR() to
-*          signal the end of the transfer before taking the next frame.
-* @param arg Unused FreeRTOS task argument.
-*/
-static void TaskUartTx(void *arg)
+void Start_Task_Uart_Tx(void *argument)
 {
-    /* ucisza kompilator przed bledem o nieuzytym arg - ktory jest wymaganym parametrem od FreeRTOS */
-    (void)arg;
+    /* Prevent unused argument(s) compilation warning */
+    (void)argument;
     UartTxPacket_t msg;
 
     for (;;) {
@@ -90,17 +80,9 @@ static void TaskUartTx(void *arg)
     }
 }
 
-BaseType_t App_UartTx_Start(UBaseType_t priority, uint16_t stack_words)
+void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
 {
-    App_UartTx_Init();
-    if ((q_uart_tx == NULL) || (sem_dma_done == NULL)) {
-        return pdFAIL;
+    if (huart->Instance == UART4) {
+        App_UartTx_Cplt_ISR();
     }
-
-    return xTaskCreate(TaskUartTx,
-                       "UartTx",
-                       stack_words,
-                       NULL,
-                       priority,
-                       &s_tx_task_handle);
 }

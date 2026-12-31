@@ -40,19 +40,14 @@
 #define UART_RX_LINE_MAX     128U
 
 /**
-* @brief Creates the RX queue and starts the UART receiver task.
-* @details The task arms the first HAL_UARTEx_ReceiveToIdle_DMA() reception and
-*          then continuously converts the received chunks into lines, calling
-*          the internal line handler for every complete frame.
-* @param priority    Priority of the created task.
-* @param stack_words Task stack size in stack words (not bytes).
-* @retval pdPASS The task was created successfully.
-* @retval pdFAIL Queue allocation failed or the task could not be created
-*                (e.g. insufficient heap).
-* @note Call once, before the scheduler is started (or from a task context).
-* @see App_UartRx_EventISR()
+* @brief Receiver task - reassembles lines out of the received chunks.
+* @details Arms the first DMA reception, then blocks on the RX queue. Every
+*          received chunk is scanned byte by byte; on '\n' the accumulated line
+*          is passed to handle_line(), '\r' characters are ignored and lines
+*          longer than UART_RX_LINE_MAX - 1 are discarded as corrupted.
+* @param arg Unused FreeRTOS task argument.
 */
-BaseType_t App_UartRxTask_Start(UBaseType_t priority, uint16_t stack_words);
+void Start_Task_Uart_Rx(void *argument);
 
 /**
 * @brief RX event notification of the UART receiver (IDLE / half / complete).

@@ -47,6 +47,9 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here .c
     ${CMAKE_CURRENT_SOURCE_DIR}/App/Src/control.c
+    # ${CMAKE_CURRENT_SOURCE_DIR}/App/Src/receive.c
+    # ${CMAKE_CURRENT_SOURCE_DIR}/App/Src/transmit.c
+    # ${CMAKE_CURRENT_SOURCE_DIR}/App/Src/soc.c
 )
 
 # Add include paths

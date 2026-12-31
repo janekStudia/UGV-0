@@ -43,17 +43,11 @@ static void handle_line(const char *line, size_t len)
     /* Tu wywołaj swój parser komend (np. HC-12) i odśwież timer failsafe */
 }
 
-/**
-* @brief Receiver task - reassembles lines out of the received chunks.
-* @details Arms the first DMA reception, then blocks on the RX queue. Every
-*          received chunk is scanned byte by byte; on '\n' the accumulated line
-*          is passed to handle_line(), '\r' characters are ignored and lines
-*          longer than UART_RX_LINE_MAX - 1 are discarded as corrupted.
-* @param arg Unused FreeRTOS task argument.
-*/
-static void TaskUartRx(void *arg)
+
+void Start_Task_Uart_Rx(void *argument)
 {
-    (void)arg;
+    /* Prevent unused argument(s) compilation warning */
+    (void)argument;
 
     UartRxChunk_t chunk;
     char line_buf[UART_RX_LINE_MAX];
@@ -84,21 +78,6 @@ static void TaskUartRx(void *arg)
             }
         }
     }
-}
-
-BaseType_t App_UartRxTask_Start(UBaseType_t priority, uint16_t stack_words)
-{
-    s_rx_queue = xQueueCreate(UART_RX_QUEUE_LEN, sizeof(UartRxChunk_t));
-    if (s_rx_queue == NULL) {
-        return pdFAIL;
-    }
-
-    return xTaskCreate(TaskUartRx,
-                       "UartRx",
-                       stack_words,
-                       NULL,
-                       priority,
-                       &s_rx_task_handle);
 }
 
 void App_UartRx_EventISR(UART_HandleTypeDef *huart, uint16_t size)
