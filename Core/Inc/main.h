@@ -1,9 +1,9 @@
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
-  * @file           : main.h
-  * @brief          : Header for main.c file.
-  *                   This file contains the common defines of the application.
+  * @file    gpio.c
+  * @brief   This file provides code for the configuration
+  *          of all used GPIO pins.
   ******************************************************************************
   * @attention
   *
@@ -65,8 +65,6 @@ void Error_Handler(void);
 #define ENC_A_GPIO_Port GPIOA
 #define BAT_LEVEL_Pin GPIO_PIN_8
 #define BAT_LEVEL_GPIO_Port GPIOC
-#define AIN1_Pin GPIO_PIN_9
-#define AIN1_GPIO_Port GPIOA
 #define ENC_B_Pin GPIO_PIN_6
 #define ENC_B_GPIO_Port GPIOB
 

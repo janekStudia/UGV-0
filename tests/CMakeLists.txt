@@ -42,3 +42,4 @@ endfunction()
 enable_testing()
 
 add_unity_test(test_control test_control.c)
+add_unity_test(test_soc test_soc.c)

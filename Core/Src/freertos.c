@@ -25,7 +25,11 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "transmit.h"
+// #include "receive.h"
+#include "soc.h"
+#include "control.h"
+#include "usart.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -51,8 +55,22 @@
 osThreadId_t defaultTaskHandle;
 const osThreadAttr_t defaultTask_attributes = {
   .name = "defaultTask",
-  .stack_size = 512 * 4,
+  .stack_size = 128 * 4,
   .priority = (osPriority_t) osPriorityNormal,
+};
+/* Definitions for Task_Uart_Tx */
+osThreadId_t Task_Uart_TxHandle;
+const osThreadAttr_t Task_Uart_Tx_attributes = {
+  .name = "Task_Uart_Tx",
+  .stack_size = 256 * 4,
+  .priority = (osPriority_t) osPriorityAboveNormal,
+};
+/* Definitions for Task_Uart_Rx */
+osThreadId_t Task_Uart_RxHandle;
+const osThreadAttr_t Task_Uart_Rx_attributes = {
+  .name = "Task_Uart_Rx",
+  .stack_size = 256 * 4,
+  .priority = (osPriority_t) osPriorityAboveNormal1,
 };
 
 /* Private function prototypes -----------------------------------------------*/
@@ -61,20 +79,10 @@ const osThreadAttr_t defaultTask_attributes = {
 /* USER CODE END FunctionPrototypes */
 
 void StartDefaultTask(void *argument);
+void Start_Task_Uart_Tx(void *argument);
+void Start_Task_Uart_Rx(void *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
-
-/* Hook prototypes */
-void vApplicationStackOverflowHook(xTaskHandle xTask, signed char *pcTaskName);
-
-/* USER CODE BEGIN 4 */
-void vApplicationStackOverflowHook(xTaskHandle xTask, signed char *pcTaskName)
-{
-   /* Run time stack overflow checking is performed if
-   configCHECK_FOR_STACK_OVERFLOW is defined to 1 or 2. This hook function is
-   called if a stack overflow is detected. */
-}
-/* USER CODE END 4 */
 
 /**
   * @brief  FreeRTOS initialization
@@ -106,6 +114,12 @@ void MX_FREERTOS_Init(void) {
   /* creation of defaultTask */
   defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
 
+  /* creation of Task_Uart_Tx */
+  Task_Uart_TxHandle = osThreadNew(Start_Task_Uart_Tx, NULL, &Task_Uart_Tx_attributes);
+
+  /* creation of Task_Uart_Rx */
+  Task_Uart_RxHandle = osThreadNew(Start_Task_Uart_Rx, NULL, &Task_Uart_Rx_attributes);
+
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
   /* USER CODE END RTOS_THREADS */
@@ -127,11 +141,50 @@ void StartDefaultTask(void *argument)
 {
   /* USER CODE BEGIN StartDefaultTask */
   /* Infinite loop */
+  const unsigned char test_msg[] = "msg\r\n";
+
+  for(;;)
+  {
+    App_UartTx_Send(test_msg, sizeof(test_msg), pdMS_TO_TICKS(2000));
+    osDelay(pdMS_TO_TICKS(1000));
+  }
+  /* USER CODE END StartDefaultTask */
+}
+
+/* USER CODE BEGIN Header_Start_Task_Uart_Tx */
+/**
+* @brief Function implementing the Task_Uart_Tx thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_Start_Task_Uart_Tx */
+__weak void Start_Task_Uart_Tx(void *argument)
+{
+  /* USER CODE BEGIN Start_Task_Uart_Tx */
+  /* Infinite loop */
   for(;;)
   {
     osDelay(1);
   }
-  /* USER CODE END StartDefaultTask */
+  /* USER CODE END Start_Task_Uart_Tx */
+}
+
+/* USER CODE BEGIN Header_Start_Task_Uart_Rx */
+/**
+* @brief Function implementing the Task_Uart_Rx thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_Start_Task_Uart_Rx */
+__weak void Start_Task_Uart_Rx(void *argument)
+{
+  /* USER CODE BEGIN Start_Task_Uart_Rx */
+  /* Infinite loop */
+  for(;;)
+  {
+    osDelay(1);
+  }
+  /* USER CODE END Start_Task_Uart_Rx */
 }
 
 /* Private application code --------------------------------------------------*/
