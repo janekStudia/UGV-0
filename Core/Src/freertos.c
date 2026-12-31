@@ -19,6 +19,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "FreeRTOS.h"
+#include "projdefs.h"
 #include "task.h"
 #include "main.h"
 #include "cmsis_os.h"
@@ -26,9 +27,10 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "transmit.h"
-#include "receive.h"
+// #include "receive.h"
 #include "soc.h"
 #include "control.h"
+#include "usart.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -140,12 +142,14 @@ void StartDefaultTask(void *argument)
 {
   /* USER CODE BEGIN StartDefaultTask */
   /* Infinite loop */
-  const unsigned char test_msg[] = "tets_msg";
+  const unsigned char test_msg[] = "msg\r\n";
 
   for(;;)
   {
-    App_UartTx_Send(test_msg, sizeof(test_msg), pdMS_TO_TICKS(50));
-    osDelay(1000);
+    App_UartTx_Send(test_msg, sizeof(test_msg), pdMS_TO_TICKS(2000));
+    // HAL_UART_Transmit(&huart1, test_msg, 5, pdMS_TO_TICKS(2000));
+    HAL_GPIO_TogglePin(testPIN_GPIO_Port, testPIN_Pin);
+    osDelay(pdMS_TO_TICKS(1000));
   }
   /* USER CODE END StartDefaultTask */
 }

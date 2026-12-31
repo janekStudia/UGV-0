@@ -43,6 +43,12 @@ static void handle_line(const char *line, size_t len)
     /* Tu wywołaj swój parser komend (np. HC-12) i odśwież timer failsafe */
 }
 
+void App_UartRx_Init(void)
+{
+    if (s_rx_queue == NULL) {
+        s_rx_queue = xQueueCreate(UART_RX_QUEUE_LEN, sizeof(UartRxChunk_t));
+    }
+}
 
 void Start_Task_Uart_Rx(void *argument)
 {
@@ -54,7 +60,7 @@ void Start_Task_Uart_Rx(void *argument)
     size_t line_len = 0U;
 
     /* Uzbrój pierwszy odbiór po starcie schedulera */
-    (void)HAL_UARTEx_ReceiveToIdle_DMA(&huart4, s_dma_buf, UART_RX_CHUNK_SIZE);
+    (void)HAL_UARTEx_ReceiveToIdle_DMA(&huart1, s_dma_buf, UART_RX_CHUNK_SIZE);
 
     for (;;) {
         if (xQueueReceive(s_rx_queue, &chunk, portMAX_DELAY) != pdTRUE) {
@@ -82,7 +88,7 @@ void Start_Task_Uart_Rx(void *argument)
 
 void App_UartRx_EventISR(UART_HandleTypeDef *huart, uint16_t size)
 {
-    if ((huart != &huart4) || (s_rx_queue == NULL)) {
+    if ((huart != &huart1) || (s_rx_queue == NULL)) {
         return;
     }
 
@@ -98,7 +104,7 @@ void App_UartRx_EventISR(UART_HandleTypeDef *huart, uint16_t size)
     (void)xQueueSendFromISR(s_rx_queue, &chunk, &hp_woken);
 
     /* W trybie DMA Normal trzeba ponownie uzbroić odbiór */
-    (void)HAL_UARTEx_ReceiveToIdle_DMA(&huart4, s_dma_buf, UART_RX_CHUNK_SIZE);
+    (void)HAL_UARTEx_ReceiveToIdle_DMA(&huart1, s_dma_buf, UART_RX_CHUNK_SIZE);
 
     portYIELD_FROM_ISR(hp_woken);
 }

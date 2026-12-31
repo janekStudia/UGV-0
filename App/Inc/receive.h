@@ -39,6 +39,9 @@
 */
 #define UART_RX_LINE_MAX     128U
 
+// [ ] missing documentation
+void App_UartRx_Init(void)
+
 /**
 * @brief Receiver task - reassembles lines out of the received chunks.
 * @details Arms the first DMA reception, then blocks on the RX queue. Every

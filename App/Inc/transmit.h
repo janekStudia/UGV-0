@@ -5,7 +5,7 @@
 * @details Public API of the queue based, non-blocking UART transmitter built on
 *          FreeRTOS and the STM32 HAL. Frames are queued by App_UartTx_Send()
 *          and sent one after another by the dedicated "UartTx" task using DMA
-*          on @c huart4.
+*          on @c huart1.
 */
 
 #ifndef __TRANSMIT_H__
@@ -64,7 +64,7 @@ bool App_UartTx_Send(const uint8_t *data, uint16_t len, TickType_t timeout);
 * @brief DMA transfer-complete notification of the UART transmitter.
 * @details Releases the semaphore on which the TX task waits after
 *          HAL_UART_Transmit_DMA(), thus allowing the next queued frame to be
-*          sent. Shall be called from HAL_UART_TxCpltCallback() for @c huart4.
+*          sent. Shall be called from HAL_UART_TxCpltCallback() for @c huart1.
 * @warning ISR context only - must never be called from task code.
 */
 void App_UartTx_Cplt_ISR(void);

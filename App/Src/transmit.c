@@ -72,7 +72,7 @@ void Start_Task_Uart_Tx(void *argument)
         if (xQueueReceive(q_uart_tx, &msg, portMAX_DELAY) == pdTRUE) {
             memcpy(dma_buf, msg.data, msg.len);
 
-            if (HAL_UART_Transmit_DMA(&huart4, dma_buf, msg.len) == HAL_OK) {
+            if (HAL_UART_Transmit_DMA(&huart1, dma_buf, msg.len) == HAL_OK) {
                 /* Czekaj az DMA skonczy wysylac biezoca paczke */
                 (void)xSemaphoreTake(sem_dma_done, portMAX_DELAY);
             }
@@ -82,7 +82,7 @@ void Start_Task_Uart_Tx(void *argument)
 
 void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
 {
-    if (huart->Instance == UART4) {
+    if (huart->Instance == USART1) {
         App_UartTx_Cplt_ISR();
     }
 }

@@ -46,25 +46,25 @@ void MX_GPIO_Init(void)
 
   /* GPIO Ports Clock Enable */
   __HAL_RCC_GPIOH_CLK_ENABLE();
-  __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOC_CLK_ENABLE();
+  __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8|AIN1_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(testPIN_GPIO_Port, testPIN_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin : testPIN_Pin */
+  GPIO_InitStruct.Pin = testPIN_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(testPIN_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pin : BAT_LEVEL_Pin */
   GPIO_InitStruct.Pin = BAT_LEVEL_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(BAT_LEVEL_GPIO_Port, &GPIO_InitStruct);
-
-  /*Configure GPIO pins : PA8 AIN1_Pin */
-  GPIO_InitStruct.Pin = GPIO_PIN_8|AIN1_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
 }
 
