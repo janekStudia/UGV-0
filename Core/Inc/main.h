@@ -57,8 +57,6 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define testPIN_Pin GPIO_PIN_2
-#define testPIN_GPIO_Port GPIOC
 #define PWM_B_Pin GPIO_PIN_1
 #define PWM_B_GPIO_Port GPIOA
 #define PWM_A_Pin GPIO_PIN_5

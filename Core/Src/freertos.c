@@ -19,7 +19,6 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "FreeRTOS.h"
-#include "projdefs.h"
 #include "task.h"
 #include "main.h"
 #include "cmsis_os.h"
@@ -147,8 +146,6 @@ void StartDefaultTask(void *argument)
   for(;;)
   {
     App_UartTx_Send(test_msg, sizeof(test_msg), pdMS_TO_TICKS(2000));
-    // HAL_UART_Transmit(&huart1, test_msg, 5, pdMS_TO_TICKS(2000));
-    HAL_GPIO_TogglePin(testPIN_GPIO_Port, testPIN_Pin);
     osDelay(pdMS_TO_TICKS(1000));
   }
   /* USER CODE END StartDefaultTask */
